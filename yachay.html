@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yachay Mikuy - Cuestionario Nutricional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================
+           RESET & CORE STYLES
+        ========================= */
+        :root {
+            --primary-color: #2563eb; /* Azul Vibrante */
+            --primary-light: #dbeafe;
+            --secondary-color: #f97316; /* Naranja Amigable */
+            --background-color: #f8fafc; /* Gris muy claro */
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --success-color: #22c55e;
+            --warning-color: #f97316; /* Naranja para advertencias */
+            --danger-color: #dc2626; /* Rojo para acciones peligrosas */
+            --danger-hover: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* =========================
+           QUIZ CONTAINER & LAYOUT
+        ========================= */
+        .quiz-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* =========================
+           HEADER & TYPOGRAPHY
+        ========================= */
+        .header {
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            min-height: 100px;
+        }
+
+        /* =========================
+           PROGRESS BAR
+        ========================= */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        /* =========================
+           ANSWER & INPUT STYLES
+        ========================= */
+        .answers-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .btn-option {
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        
+        .btn-option:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-option.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .input-field, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Manrope', sans-serif;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        textarea {
+            min-height: 80px;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .input-field:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+          -webkit-appearance: none; 
+          margin: 0; 
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+
+        /* File Upload & Warnings */
+        .file-upload-label {
+            display: inline-block;
+            padding: 14px 24px;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .hidden-file-input {
+            display: none;
+        }
+
+        #file-name, .follow-up-file-name {
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        .validation-warning {
+            color: var(--warning-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        /* Follow-up Section */
+        #follow-up-area {
+            margin-top: 24px;
+            padding: 24px;
+            border: 2px solid var(--primary-light);
+            border-radius: 16px;
+            background-color: #fcfdff;
+            text-align: left;
+        }
+        
+        #follow-up-area label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .follow-up-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+
+        /* =========================
+           NAVIGATION & FOOTER
+        ========================= */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-nav, .btn, .btn-primary, .btn-danger, .btn.ghost {
+            background-color: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+
+        .btn-nav:disabled {
+            color: var(--border-color);
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8; /* Azul más oscuro */
+        }
+        
+        .btn.ghost {
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+        
+        /* =========================
+           FINISH SCREEN & ADMIN MODAL
+        ========================= */
+        .hidden { display: none !important; }
+
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #finish-screen .icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 24px;
+        }
+
+        .finish-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .admin-panel-activator {
+            margin-top: 32px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background-color: var(--card-bg);
+            padding: 32px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .modal .field {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .modal .field label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .modal input {
+            width: 100%;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="quiz-container">
+        
+        <div id="quiz-content">
+            <header class="header">
+                <img src="yachay.jpg" alt="Logo de Yachay Mikuy" class="logo">
+                <h1>¡Bienvenido a Yachay Mikuy!</h1>
+                <h2 id="welcome-subtitle">Ayúdanos a entender las necesidades de tu niño</h2>
+            </header>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill"></div>
+            </div>
+
+            <section id="question-area">
+                </section>
+
+            <footer class="navigation">
+                <button type="button" class="btn-nav" id="exit-btn">Salir</button>
+                <div>
+                    <button type="button" class="btn-nav" id="back-btn">Regresar</button>
+                    <button type="button" class="btn-primary" id="next-btn">Siguiente</button>
+                </div>
+            </footer>
+        </div>
+        
+        <div id="finish-screen" class="hidden">
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+            </div>
+            <h1 style="font-size: 2.5rem;">¡Has completado el cuestionario!</h1>
+            <h2 style="margin: 20px 0 30px;">Gracias por tu valiosa información. Ahora puedes continuar o revisar tus respuestas.</h2>
+            
+            <div class="finish-actions">
+                <button type="button" class="btn ghost" id="finish-exit-btn">Salir</button>
+                <button type="button" class="btn ghost" id="finish-restart-btn">Llenar Nuevamente</button>
+                <button type="button" class="btn-primary" id="finish-next-btn">Siguiente</button>
+            </div>
+
+            <div class="admin-panel-activator">
+                <button class="btn-danger hidden" id="admin-panel-btn">Panel de Administrador</button>
+            </div>
+        </div>
+
+    </main>
+    
+    <div id="adminModal" class="modal-backdrop hidden">
+        <div class="modal fade-in">
+            <h2 style="text-align: left; margin-top: 0;">Panel de Administrador</h2>
+            <p style="text-align: left; color: var(--text-secondary);">Gestiona el historial de respuestas de los usuarios.</p>
+            
+            <div class="field" style="margin-top: 24px;">
+                <label for="admin-delete-email">Eliminar historial por correo</label>
+                <input id="admin-delete-email" type="email" placeholder="usuario@ejemplo.com">
+            </div>
+            <button id="admin-confirm-delete-email" class="btn-danger" style="width: 100%;">Eliminar Historial de este Usuario</button>
+            
+            <div class="field" style="margin-top: 24px;">
+                 <label>Eliminar el historial de todos los usuarios</label>
+                 <p style="font-size: 0.8rem; color: var(--text-secondary);">Esta acción es irreversible y borrará todas las respuestas de todos los usuarios.</p>
+            </div>
+             <button id="admin-confirm-delete-all" class="btn-danger" style="width: 100%;">Eliminar Todo el Historial</button>
+            
+             <div class="modal-actions">
+                <button id="admin-close-modal" class="btn ghost">Cerrar</button>
+             </div>
+        </div>
+    </div>
+
+
+    <script>
+        // =========================
+        // 1. AUTHENTICATION CHECK
+        // =========================
+        (function() {
+            const userName = localStorage.getItem('currentUserName');
+            if (!userName) {
+                window.location.href = 'index.html';
+            }
+        })();
+        
+        // =========================
+        // 2. CONSTANTS & DOM ELEMENTS
+        // =========================
+        const YACHAY_ANSWERS_DB = 'yachay_answers_db';
+        const quizContentEl = document.getElementById('quiz-content');
+        const finishScreenEl = document.getElementById('finish-screen');
+        const questionAreaEl = document.getElementById('question-area');
+        const welcomeSubtitleEl = document.getElementById('welcome-subtitle');
+        const progressBarFillEl = document.querySelector('.progress-bar-fill');
+        const nextBtn = document.getElementById('next-btn');
+        const backBtn = document.getElementById('back-btn');
+        const exitBtn = document.getElementById('exit-btn');
+        const finishExitBtn = document.getElementById('finish-exit-btn');
+        const finishRestartBtn = document.getElementById('finish-restart-btn');
+        const finishNextBtn = document.getElementById('finish-next-btn');
+        const adminPanelBtn = document.getElementById('admin-panel-btn');
+        const adminModal = document.getElementById('adminModal');
+        const adminCloseModalBtn = document.getElementById('admin-close-modal');
+        const adminDeleteEmailInput = document.getElementById('admin-delete-email');
+        const adminConfirmDeleteEmailBtn = document.getElementById('admin-confirm-delete-email');
+        const adminConfirmDeleteAllBtn = document.getElementById('admin-confirm-delete-all');
+        const WEIGHT_RANGE = { min: 30, max: 85, unit: 'kg' };
+        const HEIGHT_RANGE = { min: 135, max: 175, unit: 'cm' };
+
+        // =========================
+        // 3. QUESTIONS DATA (with conditional follow-up)
+        // =========================
+        const quizData = {
+            'datos-generales':{
+                title:'Datos Generales y de Salud',
+                questions:[
+                    {text:'¿Cuál es el peso del niño/niña?',type:'number',key:'peso',placeholder:'Peso en kg',validation:WEIGHT_RANGE},
+                    {text:'¿Cuál es la talla del niño/niña?',type:'number',key:'talla',placeholder:'Talla en cm',validation:HEIGHT_RANGE},
+                    {text:'Si tiene un examen de hemoglobina reciente, puede subirlo aquí.',type:'hemoglobina',key:'hemoglobina'},
+                    {text:'¿Cómo describiría el tono de piel del niño últimamente?',key:'pielPalida',options:['Color normal','Ligeramente pálido','Notablemente pálido']},
+                    {text:'¿Ha notado si el interior de sus párpados o encías se ven más claros de lo habitual?',key:'enciasPalidas',options:['No he notado cambios','Quizás un poco más claros','Sí, se ven pálidos']},
+                    {text:'¿Cómo describiría su nivel de energía diario?',key:'cansancio',options:['Lleno de energía','Se cansa a veces','Cansado la mayor parte del día']},
+                    {text:'Respecto a episodios de sangrado (nariz, encías, etc.), ¿con qué frecuencia ocurren?',key:'sangradoInusual',options:['Nunca o casi nunca','Ocasionalmente y son leves','Son frecuentes o excesivos']},
+                    {text:'¿Existen antecedentes de anemia o trastornos sanguíneos en la familia?',key:'antecedentes',options:['No que sepamos','Sí, en familiares lejanos','Sí, en familiares directos']},
+                    {
+                        text:'¿El niño ha sido diagnosticado con alguna condición médica relevante (celiaquía, enfermedad renal)?',
+                        key:'condicionMedica',
+                        options:['No tiene diagnósticos','Está en estudio por algo','Sí, tiene una condición'],
+                        followUp: {
+                            'Sí, tiene una condición': {
+                                prompt: 'Por favor, especifique la condición o suba un archivo de diagnóstico.',
+                                key: 'condicionMedicaDetalle',
+                                type: 'text_or_file'
+                            }
+                        }
+                    },
+                    {
+                        text:'¿El niño está tomando algún medicamento o suplemento actualmente?',
+                        key:'medicamentos',
+                        options:['No toma nada','Toma vitaminas/suplementos','Toma medicamentos recetados'],
+                        followUp: {
+                            'Toma vitaminas/suplementos': {
+                                prompt: 'Por favor, especifique qué vitaminas o suplementos toma.',
+                                key: 'medicamentosDetalle',
+                                type: 'text'
+                            },
+                            'Toma medicamentos recetados': {
+                                prompt: 'Por favor, especifique qué medicamentos recetados toma.',
+                                key: 'medicamentosDetalle',
+                                type: 'text'
+                            }
+                        }
+                    }
+                ]
+            },
+            'nutricionales':{
+                title:'Información Nutricional',
+                questions:[
+                    {text:'¿Cómo considera el consumo de alimentos ricos en hierro en su dieta?',key:'dietaBajaHierro',options:['Come estos alimentos regularmente','A veces, pero no siempre','Rara vez los consume']},
+                    {text:'¿Cuántas comidas completas hace el niño al día?',key:'comidasDia',options:['1-2 comidas','3 comidas','4 o más comidas']},
+                    {text:'¿Con qué frecuencia come carnes rojas a la semana?',key:'frecuenciaCarneRoja',options:['Casi nunca','1-2 veces','3-4 veces','Casi todos los días']},
+                    {text:'¿Con qué frecuencia come verduras de hoja verde?',key:'frecuenciaVerduras',options:['Casi nunca','Algunas veces por semana','Casi todos los días']},
+                    {text:'¿Con qué frecuencia come legumbres?',key:'frecuenciaLegumbres',options:['Casi nunca','1-2 veces por semana','Varias veces por semana']},
+                    {text:'¿Cómo calificaría su apetito en general?',key:'apetitoNormal',options:['Muy bueno','Normal, con altibajos','Poco apetito']},
+                    {text:'¿Ha mostrado antojos por cosas no comestibles como hielo o tierra (pica)?',key:'antojosPica',options:['No, nunca','Lo he notado alguna vez','Sí, es algo recurrente']},
+                    {text:'¿Cuál es su consumo diario de leche o derivados lácteos?',key:'consumoLeche',options:['Bajo o normal','Moderado','Alto, consume bastante']},
+                    {text:'¿Consume bebidas como té, café o gaseosas oscuras?',key:'consumeCafeina',options:['No, nunca','Ocasionalmente','Regularmente']},
+                    {text:'¿Con qué frecuencia consume alimentos procesados o comida rápida?',key:'consumeProcesados',options:['Rara vez','Fines de semana','Varias veces por semana']},
+                    {text:'¿Su dieta incluye cereales de desayuno que estén fortificados con hierro?',key:'consumeCerealesFortificados',options:['No, no los consume','A veces','Sí, regularmente']},
+                    {text:'¿Consume regularmente alimentos ricos en Vitamina C?',key:'dietaVitaminaC',options:['Sí, todos los días','Algunas veces por semana','Rara vez']},
+                    {text:'En su hogar, ¿suelen cocinar con ollas o sartenes de hierro?',key:'usaOllasHierro',options:['No, nunca','A veces','Sí, con frecuencia']},
+                    {
+                        text:'¿El niño tiene alguna alergia o intolerancia alimentaria conocida?',
+                        key:'tieneAlergia',
+                        options:['No tiene ninguna','Tiene una leve intolerancia','Sí, alergia diagnosticada'],
+                        followUp: {
+                            'Tiene una leve intolerancia': {
+                                prompt: 'Por favor, especifique la intolerancia.',
+                                key: 'alergiaDetalle',
+                                type: 'text'
+                            },
+                             'Sí, alergia diagnosticada': {
+                                prompt: 'Por favor, especifique la alergia.',
+                                key: 'alergiaDetalle',
+                                type: 'text'
+                            }
+                        }
+                    },
+                    {text:'¿Qué tan variada diría que es la dieta del niño?',key:'variedadDieta',options:['Poco variada, come lo mismo','Normalmente variada','Muy variada y balanceada']}
+                ]
+            },
+             'cognitivos':{
+                title:'Desarrollo Cognitivo',
+                questions:[
+                    {text:'¿Cómo es su capacidad de concentración en las tareas escolares?',key:'dificultadConcentracion',options:['Se concentra muy bien','Se distrae a veces','Le cuesta mucho concentrarse']},
+                    {text:'¿Con qué frecuencia se queja de dolores de cabeza?',key:'doloresCabeza',options:['Casi nunca','Ocasionalmente','Frecuentemente']},
+                    {text:'Durante las tareas o clases, ¿se distrae con facilidad?',key:'distraccion',options:['Mantiene bien el foco','A veces se distrae','Se distrae constantemente']},
+                    {text:'Respecto a su rendimiento escolar, ¿ha notado cambios?',key:'rendimientoEscolar',options:['Ha mejorado o se mantiene bien','Ha bajado un poco','Ha bajado notablemente']},
+                    {text:'¿Qué tal es su capacidad para recordar información reciente?',key:'dificultadMemoria',options:['Recuerda todo sin problema','A veces olvida cosas','Olvida las cosas con frecuencia']},
+                    {text:'¿Muestra interés y curiosidad por aprender cosas nuevas?',key:'faltaInteresAprender',options:['Sí, es muy curioso','Tiene un interés normal','Muestra poco interés o apatía']},
+                    {text:'¿Ha observado alguna dificultad en su desarrollo motor (escribir, coordinar)?',key:'retrasoMotor',options:['No, su desarrollo es normal','Tiene una leve dificultad','Sí, es algo notorio']},
+                    {text:'¿Le resulta fácil seguir instrucciones con varios pasos?',key:'seguirInstrucciones',options:['Sí, sin problemas','A veces se confunde','Le cuesta bastante seguir series']},
+                    {text:'¿Cómo es para organizar sus cosas (juguetes, útiles escolares)?',key:'problemasOrganizacion',options:['Es muy organizado','Es algo desorganizado','Le cuesta mucho organizarse']},
+                    {text:'Al enfrentar un problema sencillo, ¿busca una solución por sí mismo?',key:'resolverProblemas',options:['Sí, es resolutivo','A veces pide ayuda rápido','Generalmente no lo intenta solo']},
+                    {text:'En juegos o actividades, ¿su tiempo de reacción le parece adecuado?',key:'reaccionLenta',options:['Sí, es rápido','A veces parece lento','Generalmente reacciona lento']},
+                    {text:'¿Qué tal es su habilidad para copiar formas o letras?',key:'copiarFormas',options:['Lo hace con facilidad','A veces le cuesta','Tiene una dificultad notable']},
+                    {text:'¿Cómo describiría su estado de alerta general durante el día?',key:'menosAlerta',options:['Está siempre activo y alerta','A veces parece distraído','A menudo parece somnoliento']},
+                    {text:'¿Alguna vez se ha quejado de zumbidos en los oídos?',key:'zumbidoOidos',options:['No, nunca','Lo ha mencionado alguna vez','Se queja de eso a menudo']},
+                    {text:'¿Ha notado problemas de equilibrio o coordinación en sus movimientos?',key:'problemasCoordinacion',options:['No, es muy coordinado','A veces es un poco torpe','Sí, tiene problemas de equilibrio']}
+                ]
+            },
+            'psicologicos':{
+                title:'Bienestar Psicológico y Emocional',
+                questions:[
+                    {text:'¿Se cansa o le falta el aire con actividades físicas leves?',key:'faltaAire',options:['No, tiene buena resistencia','A veces se agita','Sí, se cansa fácilmente']},
+                    {text:'¿Cómo describiría su estado de ánimo general últimamente?',key:'masIrritable',options:['Alegre y tranquilo','Variable, con altibajos','Irritable o de mal humor a menudo']},
+                    {text:'¿Ha perdido interés en juegos o actividades que antes le encantaban?',key:'pierdeInteres',options:['No, disfruta como siempre','Ha perdido interés en algunas cosas','Sí, ha perdido mucho interés']},
+                    {text:'¿Cómo es su nivel de energía para jugar o socializar?',key:'menosEnergia',options:['Tiene mucha energía','A veces prefiere no jugar','Generalmente tiene poca energía']},
+                    {text:'¿Expresa sentimientos de tristeza o desmotivación?',key:'tristeDesmotivado',options:['Rara vez o nunca','Lo expresa ocasionalmente','Lo expresa con frecuencia']},
+                    {text:'¿Se queja de sentir frío más de lo normal?',key:'quejaFrio',options:['No, su temperatura es normal','A veces lo menciona','Se queja de frío constantemente']},
+                    {text:'¿Cómo son sus patrones de sueño?',key:'dificultadDormir',options:['Duerme bien y profundo','A veces le cuesta dormir','Tiene problemas para dormir']},
+                    {text:'¿Ha notado cambios de comportamiento significativos y repentinos?',key:'cambiosComportamiento',options:['No, su comportamiento es estable','Algunos cambios menores','Sí, cambios muy notorios']},
+                    {text:'¿Con qué frecuencia se queja de sentirse mareado o aturdido?',key:'quejaMareos',options:['Nunca','Rara vez','A menudo']},
+                    {text:'¿Cómo percibe su fortaleza física general?',key:'debilidad',options:['Es fuerte y robusto','Tiene una complexión normal','Parece débil o frágil']},
+                    {text:'Socialmente, ¿le resulta fácil relacionarse con otros niños?',key:'dificultadSocial',options:['Es muy sociable','A veces es tímido','Le cuesta mucho socializar']},
+                    {text:'¿Tiende a aislarse o prefiere estar solo más de lo habitual?',key:'seAisla',options:['No, busca compañía','Disfruta su tiempo a solas','Tiende a aislarse activamente']},
+                    {text:'¿Cómo reacciona ante situaciones de frustración?',key:'reaccionDesproporcionada',options:['Con calma o paciencia','Se frustra, pero lo maneja','Reacciona de forma exagerada']},
+                    {text:'¿Se queja de dolores (musculares, abdominales) sin una causa clara?',key:'dolorSinCausa',options:['Casi nunca','A veces se queja','Es una queja frecuente']},
+                    {text:'¿Ha notado si está más sensible a ruidos o luces fuertes?',key:'sensibleRuidosLuces',options:['No, tolera bien','A veces le molestan','Sí, es muy sensible']}
+                ]
+            }
+        };
+
+        // =========================
+        // 4. QUIZ STATE MANAGEMENT
+        // =========================
+        const blockOrder = Object.keys(quizData);
+        const totalQuestions = blockOrder.reduce((acc, block) => acc + quizData[block].questions.length, 0);
+        
+        let state = {
+            currentBlockIndex: 0,
+            currentQuestionIndex: 0,
+            answers: {},
+            validationWarningKey: null
+        };
+
+        // =========================
+        // 5. CORE FUNCTIONS
+        // =========================
+        function getAnswersDb() {
+            try { return JSON.parse(localStorage.getItem(YACHAY_ANSWERS_DB)) || {}; } catch { return {}; }
+        }
+
+        function saveAnswersDb(db) {
+            localStorage.setItem(YACHAY_ANSWERS_DB, JSON.stringify(db));
+        }
+
+        function saveCurrentUserProgress() {
+            const userEmail = localStorage.getItem('currentUserEmail');
+            if (!userEmail) return;
+            const db = getAnswersDb();
+            db[userEmail] = state.answers;
+            saveAnswersDb(db);
+        }
+        
+        function clearCurrentUserProgress() {
+            const userEmail = localStorage.getItem('currentUserEmail');
+            if (!userEmail) return;
+
+            // Clear from localStorage database
+            const db = getAnswersDb();
+            if (db[userEmail]) {
+                delete db[userEmail];
+                saveAnswersDb(db);
+            }
+            
+            // Clear from current session state
+            state.answers = {};
+        }
+
+        function loadCurrentUserProgress() {
+            const userEmail = localStorage.getItem('currentUserEmail');
+            if (!userEmail) return;
+            const db = getAnswersDb();
+            const userAnswers = db[userEmail] || {};
+            state.answers = userAnswers;
+
+            if (Object.keys(userAnswers).length >= totalQuestions) {
+                showFinishScreen();
+                return;
+            }
+
+            let answeredCount = Object.keys(state.answers).filter(k => !k.endsWith('Detalle')).length;
+            let questionsToSkip = 0;
+            for(let i = 0; i < blockOrder.length; i++) {
+                const blockKey = blockOrder[i];
+                const questionsInBlock = quizData[blockKey].questions.length;
+                if(answeredCount >= questionsToSkip + questionsInBlock){
+                    questionsToSkip += questionsInBlock;
+                } else {
+                    state.currentBlockIndex = i;
+                    state.currentQuestionIndex = answeredCount - questionsToSkip;
+                    break;
+                }
+            }
+        }
+
+        function renderQuestion() {
+            state.validationWarningKey = null;
+            const question = quizData[blockOrder[state.currentBlockIndex]].questions[state.currentQuestionIndex];
+            
+            let answerHtml = `<div class="answers-container">${question.options ? question.options.map(o => `<button class="btn-option" data-value="${o}">${o}</button>`).join('') : ''}</div>`;
+            
+            if (question.type === 'number') {
+                answerHtml = `<div class="input-wrapper">
+                    <input type="number" id="input-${question.key}" class="input-field" placeholder="${question.placeholder}">
+                    <div id="validation-msg-${question.key}" class="validation-warning hidden"></div>
+                </div>`;
+            } else if (question.type === 'hemoglobina') {
+                answerHtml = `<div class="hemoglobina-container">
+                    <p>Puede ingresar el valor manualmente o subir un archivo.</p>
+                    <input type="number" id="input-valorHemo" class="input-field" placeholder="Valor (g/dL)">
+                    <p>ó</p>
+                    <div><label for="file-upload" class="file-upload-label">Subir Examen</label><input type="file" id="file-upload" class="hidden-file-input" accept="image/*,.pdf"><p id="file-name">Ningún archivo seleccionado</p></div>
+                </div>`;
+            }
+
+            questionAreaEl.innerHTML = `<div class="fade-in">
+                <p class="section-title">${quizData[blockOrder[state.currentBlockIndex]].title}</p>
+                <h3 class="question-text">${question.text}</h3>
+                ${answerHtml}
+                <div id="follow-up-area" class="hidden"></div>
+            </div>`;
+            
+            updateUI();
+            addEventListenersToOptions();
+            loadAnswerForCurrentQuestion();
+        }
+        
+        function updateUI() {
+            const answeredCount = Object.keys(state.answers).filter(k => !k.endsWith('Detalle')).length;
+            progressBarFillEl.style.width = `${totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0}%`;
+            backBtn.disabled = state.currentBlockIndex === 0 && state.currentQuestionIndex === 0;
+            const isLastQuestion = state.currentBlockIndex === blockOrder.length - 1 && state.currentQuestionIndex === quizData[blockOrder[blockOrder.length - 1]].questions.length - 1;
+            nextBtn.textContent = isLastQuestion ? 'Finalizar' : 'Siguiente';
+        }
+
+        function saveAnswer() {
+            const question = quizData[blockOrder[state.currentBlockIndex]].questions[state.currentQuestionIndex];
+            let value = null;
+
+            if (question.options) {
+                const selected = questionAreaEl.querySelector('.btn-option.selected');
+                if (selected) value = selected.dataset.value;
+            } else if (question.type === 'number') {
+                const input = document.getElementById(`input-${question.key}`);
+                if (input.value) value = parseFloat(input.value);
+            } else if (question.type === 'hemoglobina') {
+                const numInput = document.getElementById('input-valorHemo');
+                const fileInput = document.getElementById('file-upload');
+                value = { valor: numInput.value || null, archivo: fileInput.files.length > 0 ? fileInput.files[0].name : null };
+                if (!value.valor && !value.archivo) value = null;
+            }
+
+            if (value !== null) state.answers[question.key] = value; else delete state.answers[question.key];
+            
+            // Save follow-up answer
+            if (question.followUp && question.followUp[value]) {
+                const followUp = question.followUp[value];
+                const textInput = document.getElementById(`follow-up-text-${followUp.key}`);
+                const fileInput = document.getElementById(`follow-up-file-${followUp.key}`);
+                let followUpValue = { text: null, file: null };
+                
+                if (textInput && textInput.value) followUpValue.text = textInput.value;
+                if (fileInput && fileInput.files.length > 0) followUpValue.file = fileInput.files[0].name;
+
+                if(followUpValue.text || followUpValue.file) state.answers[followUp.key] = followUpValue; else delete state.answers[followUp.key];
+            }
+
+            // Cleanup orphaned follow-up answers
+            if(question.followUp) {
+                Object.values(question.followUp).forEach(f => {
+                    if(!question.followUp[value] || f.key !== question.followUp[value].key) {
+                        delete state.answers[f.key];
+                    }
+                });
+            }
+        }
+
+        function loadAnswerForCurrentQuestion() {
+            const question = quizData[blockOrder[state.currentBlockIndex]].questions[state.currentQuestionIndex];
+            const savedValue = state.answers[question.key];
+            if (savedValue === undefined) return;
+
+            if (question.options) {
+                const mainAnswerButton = Array.from(questionAreaEl.querySelectorAll('.btn-option')).find(btn => btn.dataset.value === savedValue);
+                if (mainAnswerButton) {
+                    mainAnswerButton.classList.add('selected');
+                    mainAnswerButton.dispatchEvent(new Event('click')); // Trigger click to show follow-up
+                }
+            } else if (question.type === 'number') {
+                document.getElementById(`input-${question.key}`).value = savedValue;
+            } else if (question.type === 'hemoglobina' && typeof savedValue === 'object') {
+                if(savedValue.valor) document.getElementById('input-valorHemo').value = savedValue.valor;
+                if(savedValue.archivo) document.getElementById('file-name').textContent = savedValue.archivo;
+            }
+
+            // Load follow-up data
+             if (question.followUp && question.followUp[savedValue]) {
+                const followUp = question.followUp[savedValue];
+                const savedFollowUpValue = state.answers[followUp.key];
+                if (savedFollowUpValue) {
+                    const textInput = document.getElementById(`follow-up-text-${followUp.key}`);
+                    const fileNameEl = document.getElementById(`follow-up-file-name-${followUp.key}`);
+                    if(textInput && savedFollowUpValue.text) textInput.value = savedFollowUpValue.text;
+                    if(fileNameEl && savedFollowUpValue.file) fileNameEl.textContent = savedFollowUpValue.file;
+                }
+            }
+        }
+        
+        function handleNext() {
+            const question = quizData[blockOrder[state.currentBlockIndex]].questions[state.currentQuestionIndex];
+            if (question.validation) {
+                const input = document.getElementById(`input-${question.key}`);
+                const warningEl = document.getElementById(`validation-msg-${question.key}`);
+                const value = parseFloat(input.value);
+                if (state.validationWarningKey === question.key) { state.validationWarningKey = null; } 
+                else if (value && (value < question.validation.min || value > question.validation.max)) {
+                    warningEl.textContent = `El rango esperado es ${question.validation.min}-${question.validation.max} ${question.validation.unit}. Presione "Siguiente" para confirmar.`;
+                    warningEl.classList.remove('hidden');
+                    state.validationWarningKey = question.key;
+                    return;
+                } else {
+                    warningEl.classList.add('hidden');
+                    state.validationWarningKey = null;
+                }
+            }
+            saveAnswer();
+            saveCurrentUserProgress();
+
+            if (nextBtn.textContent === 'Finalizar') {
+                showFinishScreen();
+                return;
+            }
+
+            const blockKey = blockOrder[state.currentBlockIndex];
+            if (state.currentQuestionIndex < quizData[blockKey].questions.length - 1) state.currentQuestionIndex++;
+            else { state.currentBlockIndex++; state.currentQuestionIndex = 0; }
+            renderQuestion();
+        }
+
+        function handleBack() {
+            if (state.currentQuestionIndex > 0) state.currentQuestionIndex--;
+            else if (state.currentBlockIndex > 0) {
+                state.currentBlockIndex--;
+                state.currentQuestionIndex = quizData[blockOrder[state.currentBlockIndex]].questions.length - 1;
+            }
+            renderQuestion();
+        }
+
+        function showFinishScreen() {
+            quizContentEl.classList.add('hidden');
+            finishScreenEl.classList.remove('hidden');
+            finishScreenEl.classList.add('fade-in');
+            if(localStorage.getItem('userRole') === 'admin') adminPanelBtn.classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            state.currentBlockIndex = 0;
+            state.currentQuestionIndex = 0;
+            finishScreenEl.classList.add('hidden');
+            quizContentEl.classList.remove('hidden');
+            renderQuestion();
+        }
+        
+        // =========================
+        // 6. EVENT LISTENERS
+        // =========================
+        function addEventListenersToOptions() {
+            const options = questionAreaEl.querySelectorAll('.btn-option');
+            options.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+
+                    const question = quizData[blockOrder[state.currentBlockIndex]].questions[state.currentQuestionIndex];
+                    const selectedValue = e.target.dataset.value;
+                    const followUpArea = document.getElementById('follow-up-area');
+                    
+                    // Cleanup previous follow-up state
+                    followUpArea.innerHTML = '';
+                    followUpArea.classList.add('hidden');
+
+                    if (question.followUp && question.followUp[selectedValue]) {
+                        const followUp = question.followUp[selectedValue];
+                        let inputsHtml = '';
+                        if (followUp.type === 'text' || followUp.type === 'text_or_file') {
+                            inputsHtml += `<textarea id="follow-up-text-${followUp.key}" placeholder="Escriba aquí..."></textarea>`;
+                        }
+                        if (followUp.type === 'text_or_file') {
+                            inputsHtml += `<div><label for="follow-up-file-${followUp.key}" class="file-upload-label">Subir Archivo</label><input type="file" id="follow-up-file-${followUp.key}" class="hidden-file-input"><p id="follow-up-file-name-${followUp.key}" class="follow-up-file-name">Ningún archivo</p></div>`;
+                        }
+
+                        followUpArea.innerHTML = `<label>${followUp.prompt}</label><div class="follow-up-input-group">${inputsHtml}</div>`;
+                        followUpArea.classList.remove('hidden');
+
+                        // Add listener for new file input
+                        const fileInput = document.getElementById(`follow-up-file-${followUp.key}`);
+                        if(fileInput) {
+                            fileInput.addEventListener('change', () => {
+                                const fileNameEl = document.getElementById(`follow-up-file-name-${followUp.key}`);
+                                fileNameEl.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : 'Ningún archivo';
+                            });
+                        }
+                    }
+                });
+            });
+            
+            const fileInput = document.getElementById('file-upload');
+            if(fileInput) {
+                fileInput.addEventListener('change', () => {
+                    document.getElementById('file-name').textContent = fileInput.files.length > 0 ? fileInput.files[0].name : 'Ningún archivo';
+                });
+            }
+        }
+
+        nextBtn.addEventListener('click', handleNext);
+        backBtn.addEventListener('click', handleBack);
+        
+        exitBtn.addEventListener('click', () => {
+            saveAnswer();
+            saveCurrentUserProgress();
+            window.location.href = 'index.html';
+        });
+
+        finishExitBtn.addEventListener('click', () => {
+             window.location.href = 'index.html';
+        });
+
+        finishRestartBtn.addEventListener('click', () => {
+            clearCurrentUserProgress();
+            restartQuiz();
+        });
+
+        finishNextBtn.addEventListener('click', () => window.location.href = 'yachaymikuy.html');
+        
+        adminPanelBtn.addEventListener('click', () => adminModal.classList.remove('hidden'));
+        adminCloseModalBtn.addEventListener('click', () => adminModal.classList.add('hidden'));
+
+        adminConfirmDeleteEmailBtn.addEventListener('click', () => {
+            const emailToDelete = adminDeleteEmailInput.value.trim().toLowerCase();
+            if (!emailToDelete) { alert('Por favor, ingrese un correo.'); return; }
+            if (confirm(`¿Está seguro de que desea eliminar el historial de ${emailToDelete}?`)) {
+                const db = getAnswersDb();
+                if (db[emailToDelete]) {
+                    delete db[emailToDelete];
+                    saveAnswersDb(db);
+                    alert(`Historial de ${emailToDelete} eliminado.`);
+                    adminDeleteEmailInput.value = '';
+                } else {
+                    alert(`No se encontró historial para ${emailToDelete}.`);
+                }
+            }
+        });
+
+        adminConfirmDeleteAllBtn.addEventListener('click', () => {
+            if (confirm('¿ESTÁ SEGURO DE ELIMINAR EL HISTORIAL DE TODOS LOS USUARIOS?')) {
+                localStorage.removeItem(YACHAY_ANSWERS_DB);
+                alert('Todo el historial de respuestas ha sido eliminado.');
+            }
+        });
+
+        // =========================
+        // 7. INITIALIZATION
+        // =========================
+        function initializeQuiz() {
+            const userName = localStorage.getItem('currentUserName');
+            welcomeSubtitleEl.textContent = `¡Hola, ${userName}! Ayúdanos a entender las necesidades de tu niño.`;
+            loadCurrentUserProgress();
+            if (!finishScreenEl.classList.contains('hidden')) return;
+            renderQuestion();
+        }
+
+        initializeQuiz();
+    </script>
+</body>
+</html>

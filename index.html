@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Yachay Mikuy — Nutrición Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+    :root {
+        --bg-main: #f8fafc;
+        --bg-gradient: linear-gradient(135deg, #1e3a8a, #dc2626); /* Azul y rojo del PPT */
+        --text-primary: #1f2937;
+        --text-muted: #6b7280;
+        --card-bg: #ffffff;
+        --border: #e2e8f0;
+        --accent: #dc2626; /* Rojo */
+        --accent-hover: #b91c1c; /* Rojo más oscuro */
+        --danger: #dc2626;
+        --danger-bg: #fee2e2;
+        --success: #16a34a;
+        --success-bg: #dcfce7;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--bg-main);
+        color: var(--text-primary);
+        line-height: 1.5;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .wrap {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        width: 100%;
+        max-width: 500px; /* Reducido para mejor visualización al centrar */
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 32px; /* Aumentamos el padding para un mejor espaciado */
+        overflow: hidden;
+        margin: 0 auto; /* Centrar la tarjeta en el wrap */
+    }
+
+    .grid {
+        display: block; /* Se cambia a block para eliminar el layout de grid */
+    }
+
+    .main {
+        /* Eliminamos el padding para centrar mejor el contenido del formulario */
+        /* padding: 10px; */ 
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        justify-content: center; /* Centrar los elementos del brand */
+        flex-direction: column; /* Apilar elementos para centrado más fácil */
+        text-align: center; /* Centrar el texto dentro del brand */
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .lead {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+    }
+
+    form {
+        margin-top: 24px;
+        max-width: 400px; /* Ancho máximo para el formulario */
+        margin-left: auto; /* Centrar el formulario */
+        margin-right: auto; /* Centrar el formulario */
+    }
+
+    .field {
+        margin-bottom: 16px;
+    }
+
+    label {
+        display: block;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        font-size: 1rem;
+        background: var(--card-bg);
+        color: var(--text-primary);
+        transition: all 0.2s ease-in-out;
+        box-sizing: border-box; /* Asegura que el padding no aumente el ancho */
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    }
+    
+    .input-container {
+        position: relative;
+    }
+
+    .eye {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+    }
+
+    .eye:hover {
+        opacity: 1;
+    }
+    
+    .material-icons {
+      font-size: 24px;
+    }
+
+    .error {
+        color: var(--danger);
+        font-size: 0.75rem;
+        margin-top: 6px;
+        display: none;
+    }
+
+    .success {
+        color: var(--success);
+        font-size: 0.75rem;
+        margin-top: 6px;
+        display: none;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: 0;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+        background: var(--accent-hover);
+    }
+
+    .btn.ghost {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+    }
+
+    .btn.ghost:hover {
+        background: var(--border);
+    }
+
+    .links {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 16px;
+    }
+
+    .link-btn {
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s;
+        padding: 0;
+    }
+
+    .link-btn:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+
+    .card-sm {
+        background: var(--card-bg);
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .small {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+    }
+
+    h4 {
+        font-size: 1rem;
+        margin: 0 0 8px;
+    }
+
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 20px;
+    }
+
+    .modal {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 24px;
+        max-width: 920px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .tab {
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--bg-main);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .tab:hover {
+        background: var(--border);
+    }
+
+    .tab.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+    }
+
+    .tab.active:hover {
+        background: var(--accent-hover);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+        font-size: 0.875rem;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+    }
+
+    th {
+        background: var(--bg-main);
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+    
+    .toolbar.spaced-items > * {
+        margin: 0 !important;
+    }
+
+    .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        background: #1f2937;
+        color: white;
+        padding: 14px 20px;
+        border-radius: 8px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        z-index: 60;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .center {
+        text-align: center;
+    }
+    
+    .input-group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    
+    .input-group input {
+        flex: 1;
+    }
+
+    @media (max-width: 520px) {
+        .card {
+            padding: 24px;
+        }
+        form {
+            max-width: 100%; /* Permitir que el formulario ocupe todo el ancho disponible en móviles */
+        }
+    }
+
+    /* Estilos específicos para el nuevo diseño de Yachay Mikuy */
+    .yachay-intro {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .yachay-intro h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: #dc2626; /* Rojo */
+    }
+
+    .yachay-intro p {
+        font-size: 1.125rem;
+        color: var(--text-primary);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .logo-yachay {
+        width: 250px; /* Aumentamos el tamaño del contenedor del logo */
+        height: auto; /* Mantiene la proporción de la imagen */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo-yachay img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px; /* Opcional: para redondear las esquinas de tu logo */
+    }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card" role="application" aria-label="Yachay Mikuy Auth">
+        <div class="yachay-intro">
+            <div class="logo-container">
+                <div class="logo-yachay">
+                    <img src="yachay.jpg" alt="Logo de Yachay Mikuy">
+                </div>
+            </div>
+            <h2>NUTRICIÓN INTELIGENTE,<br>FUTURO BRILLANTE</h2>
+            <p>Somos la primera plataforma que combate la anemia a través de planes personalizados con enfoque integral y adaptación a las circunstancias locales. ¡Únete a nosotros y construyamos un futuro brillante juntos!</p>
+        </div>
+        <div class="main">
+            <div class="brand">
+                <div>
+                    <h1>Acceso a tu cuenta</h1>
+                    <p class="lead">Inicia sesión con tu correo institucional</p>
+                </div>
+            </div>
+
+            <section id="screen-login">
+                <form id="loginForm" aria-label="Login form">
+                    <div class="field">
+                        <label for="loginEmail">Correo</label>
+                        <input id="loginEmail" type="email" placeholder="ejemplo@alum.udep.edu.pe" autocomplete="username" />
+                        <div id="loginEmailError" class="error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPass">Contraseña</label>
+                        <div class="input-container">
+                            <input id="loginPass" type="password" placeholder="********" autocomplete="current-password" />
+                            <span class="material-icons eye" data-target="loginPass">visibility</span>
+                        </div>
+                        <div id="loginPassError" class="error" aria-live="polite">La contraseña debe tener al menos 8 caracteres</div>
+                    </div>
+
+                    <div class="field">
+                        <button type="submit" class="btn" id="btnLogin">Iniciar sesión</button>
+                    </div>
+
+                    <div class="links">
+                        <button type="button" class="link-btn" id="btnShowRegister">Crear cuenta</button>
+                        <button type="button" class="link-btn" id="btnShowRecover">Recuperar contraseña</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="screen-register" class="hidden" aria-hidden="true">
+                <form id="registerForm" aria-label="Register form">
+                    <div class="field">
+                        <label for="regName">Nombre</label>
+                        <input id="regName" type="text" placeholder="Ej. Juan" />
+                        <div id="regNameError" class="error">Ingrese nombre</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="regLast">Apellidos</label>
+                        <input id="regLast" type="text" placeholder="Apellido paterno y materno" />
+                        <div id="regLastError" class="error">Debe contener al menos un espacio</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="regEmail">Correo</label>
+                        <input id="regEmail" type="email" placeholder="usuario@alum.udep.edu.pe" />
+                        <div id="regEmailError" class="error"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="regPass">Contraseña</label>
+                        <div class="input-container">
+                            <input id="regPass" type="password" placeholder="8+ caracteres, mayúsc, min, número, símbolo" />
+                            <span class="material-icons eye" data-target="regPass">visibility</span>
+                        </div>
+                        <div id="regPassError" class="error">Mínimo 8 caracteres, incluir mayúscula, minúscula, número y símbolo</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="regKey">Palabra clave (recuperación)</label>
+                        <input id="regKey" type="text" placeholder="Palabra clave para recuperar contraseña" />
+                        <div id="regKeyError" class="error">Campo obligatorio</div>
+                    </div>
+
+                    <div class="field">
+                        <button type="submit" class="btn" id="btnRegister">Crear cuenta</button>
+                    </div>
+                    <div class="links">
+                        <button type="button" class="link-btn" id="btnBackToLogin">Volver al login</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="screen-recover" class="hidden" aria-hidden="true">
+                <form id="recoverForm" aria-label="Recover form">
+                    <div class="field">
+                        <label for="recEmail">Correo</label>
+                        <input id="recEmail" type="email" placeholder="usuario@alum.udep.edu.pe" />
+                        <div id="recEmailError" class="error">Ingrese correo</div>
+                    </div>
+                    <div class="field">
+                        <label for="recKey">Palabra clave</label>
+                        <input id="recKey" type="text" placeholder="Palabra clave que registraste" />
+                        <div id="recKeyError" class="error">Palabra clave inválida</div>
+                    </div>
+                    <div class="field">
+                        <label for="recPass">Nueva contraseña</label>
+                        <div class="input-container">
+                            <input id="recPass" type="password" placeholder="Nueva contraseña" />
+                            <span class="material-icons eye" data-target="recPass">visibility</span>
+                        </div>
+                        <div id="recPassError" class="error">Mínimo 8 caracteres</div>
+                    </div>
+
+                    <div class="toolbar" style="margin-top: 16px;">
+                        <button type="submit" class="btn">Actualizar contraseña</button>
+                        <button type="button" class="btn ghost" id="btnSendRecRequest">Enviar solicitud al admin</button>
+                    </div>
+                    <div class="links">
+                        <button type="button" class="link-btn" id="btnBackToLoginFromRec">Volver</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="screen-dashboard" class="hidden" aria-hidden="true">
+                <div style="display:flex;justify-content:space-between;align-items:center; flex-wrap: wrap; gap:16px;">
+                    <div>
+                        <h2 id="dashTitle">Yachay Mikuy</h2>
+                        <div class="small" id="dashEmail"></div>
+                    </div>
+                    <div class="toolbar" style="gap:12px;">
+                        <button class="btn ghost" id="btnLogout">Cerrar sesión</button>
+                        <button class="btn" id="btnOpenAdminFromDash">Panel Admin</button>
+                    </div>
+                </div>
+                <div style="margin-top:24px">
+                    <div class="card-sm">
+                        <h3 style="margin-top:0;">Panel de control</h3>
+                        <p class="small">Aquí puedes acceder a las herramientas de administrador y al tablero principal.</p>
+                        <div class="toolbar" style="margin-top: 16px; gap: 12px; flex-wrap: wrap; justify-content: flex-start;">
+                            <button class="btn" id="btnEnterApp">Ingresar a Yachay Mikuy</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+        <div style="display:flex;justify-content:space-between;align-items:center; flex-wrap: wrap; gap:16px;">
+            <h3>Panel de Administrador</h3>
+            <div class="toolbar">
+                <button class="btn ghost" id="btnCloseAdmin">Cerrar</button>
+            </div>
+        </div>
+        <div style="margin-top:24px" class="tabs" id="adminTabs">
+            <div class="tab active" data-tab="admins">Administradores</div>
+            <div class="tab" data-tab="advisors">Gestión de asesores</div>
+            <div class="tab" data-tab="delete">Eliminar usuarios</div>
+            <div class="tab" data-tab="requests">Solicitudes recuperación</div>
+            <div class="tab" data-tab="logs">Registros de accesos</div>
+        </div>
+        <div id="adminContent">
+            <div class="admin-panel" id="admin-panel-admins">
+                <div class="input-group">
+                    <input id="newAdminEmail" placeholder="correo@alum.udep.edu.pe"/>
+                    <button class="btn" style="width: auto;" id="btnAddAdmin">Agregar</button>
+                </div>
+                <div style="margin-top:16px; overflow-x: auto;">
+                    <table id="adminsTable"><thead><tr><th>Correo</th><th>Es Admin</th><th>Acción</th></tr></thead><tbody></tbody></table>
+                </div>
+            </div>
+            <div class="admin-panel hidden" id="admin-panel-advisors">
+                <div class="input-group">
+                    <input id="searchAdvisorEmail" placeholder="Buscar correo"/>
+                    <button class="btn" style="width: auto;" id="btnSearchAdvisor">Buscar</button>
+                </div>
+                <div style="margin-top:16px; overflow-x: auto;">
+                    <table id="advisorsTable"><thead><tr><th>Correo</th><th>Es asesor</th><th>Acción</th></tr></thead><tbody></tbody></table>
+                </div>
+            </div>
+            <div class="admin-panel hidden" id="admin-panel-delete">
+                <div class="input-group">
+                    <input id="delEmail" placeholder="Buscar correo"/>
+                    <button class="btn" style="width: auto;" id="btnFindDelete">Buscar</button>
+                </div>
+                <div style="margin-top:16px" id="deleteResult"></div>
+            </div>
+            <div class="admin-panel hidden" id="admin-panel-requests">
+                <div id="requestsList" style="overflow-x: auto;">Cargando solicitudes...</div>
+            </div>
+            <div class="admin-panel hidden" id="admin-panel-logs">
+                <div class="toolbar spaced-items">
+                    <label class="small">Seleccionar mes</label>
+                    <input id="logsMonth" type="month" style="padding:10px"/>
+                    <button class="btn" style="width: auto;" id="btnShowLogs">Mostrar</button>
+                    <button class="btn ghost" style="width: auto;" id="btnExportLogs">Exportar CSV</button>
+                </div>
+                <div id="logsTable" style="margin-top:16px; overflow-x: auto;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+    /* =========================
+        Constants & init
+        ========================= */
+    const ADMIN_EMAIL = 'alvaro.quiroz@alum.udep.edu.pe';
+    const KEY_USERS = 'R2_users_v2';
+    const KEY_RECOV = 'R2_recover_requests_v2';
+    const KEY_LOGS = 'R2_access_logs_v2';
+    const VALID_DOMAINS = [
+        '@alum.udep.edu.pe',
+        '@gmail.com',
+        '@outlook.com',
+        '@outlook.es',
+        '@hotmail.com',
+        '@hotmail.es',
+        '@live.com'
+    ];
+
+    const toastEl = document.getElementById('toast');
+    let currentUser = null; // Variable global para el usuario actual
+
+    function initStorage(){
+        if(!localStorage.getItem(KEY_USERS)) localStorage.setItem(KEY_USERS, JSON.stringify([]));
+        if(!localStorage.getItem(KEY_RECOV)) localStorage.setItem(KEY_RECOV, JSON.stringify([]));
+        if(!localStorage.getItem(KEY_LOGS)) localStorage.setItem(KEY_LOGS, JSON.stringify([]));
+    }
+    initStorage();
+
+    /* =========================
+        Utilities
+        ========================= */
+    function isValidEmailDomain(email) {
+        return VALID_DOMAINS.some(domain => email.endsWith(domain));
+    }
+
+    function showToast(msg, success = true){
+        toastEl.textContent = msg;
+        toastEl.style.background = success ? 'linear-gradient(90deg, #10b981, #065f46)' : 'linear-gradient(90deg, #dc2626, #991b1b)';
+        toastEl.classList.add('show');
+        setTimeout(()=>toastEl.classList.remove('show'), 3000);
+    }
+
+    function getUsers(){ return JSON.parse(localStorage.getItem(KEY_USERS) || '[]'); }
+    function saveUsers(arr){ localStorage.setItem(KEY_USERS, JSON.stringify(arr)); }
+    function getRequests(){ return JSON.parse(localStorage.getItem(KEY_RECOV) || '[]'); }
+    function saveRequests(arr){ localStorage.setItem(KEY_RECOV, JSON.stringify(arr)); }
+    function getLogs(){ return JSON.parse(localStorage.getItem(KEY_LOGS) || '[]'); }
+    function saveLogs(arr){ localStorage.setItem(KEY_LOGS, JSON.stringify(arr)); }
+
+    function pushLog(email){ const logs = getLogs(); logs.push({email, when: new Date().toISOString()}); saveLogs(logs); }
+
+    /* =========================
+        Element refs
+        ========================= */
+    const screenLogin = document.getElementById('screen-login');
+    const screenRegister = document.getElementById('screen-register');
+    const screenRecover = document.getElementById('screen-recover');
+    const screenDashboard = document.getElementById('screen-dashboard');
+
+    const loginForm = document.getElementById('loginForm');
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPass = document.getElementById('loginPass');
+
+    const registerForm = document.getElementById('registerForm');
+    const regName = document.getElementById('regName');
+    const regLast = document.getElementById('regLast');
+    const regEmail = document.getElementById('regEmail');
+    const regPass = document.getElementById('regPass');
+    const regKey = document.getElementById('regKey');
+
+    const recoverForm = document.getElementById('recoverForm');
+    const recEmail = document.getElementById('recEmail');
+    const recKey = document.getElementById('recKey');
+    const recPass = document.getElementById('recPass');
+
+    const adminModal = document.getElementById('adminModal');
+    const adminsTableBody = document.querySelector('#adminsTable tbody');
+    const advisorsTableBody = document.querySelector('#advisorsTable tbody');
+    const requestsList = document.getElementById('requestsList');
+    const logsTable = document.getElementById('logsTable');
+
+    const dashEmailEl = document.getElementById('dashEmail');
+    const dashTitle = document.getElementById('dashTitle');
+    const btnOpenAdminFromDash = document.getElementById('btnOpenAdminFromDash');
+
+    /* =========================
+        Show / Hide screens
+        ========================= */
+    function showScreen(name){
+        // Hide all screens
+        screenLogin.classList.add('hidden');
+        screenRegister.classList.add('hidden');
+        screenRecover.classList.add('hidden');
+        screenDashboard.classList.add('hidden');
+
+        // Set aria-hidden to true for all screens
+        screenLogin.setAttribute('aria-hidden', 'true');
+        screenRegister.setAttribute('aria-hidden', 'true');
+        screenRecover.setAttribute('aria-hidden', 'true');
+        screenDashboard.setAttribute('aria-hidden', 'true');
+
+        // Show the target screen and set aria-hidden to false
+        if(name === 'login') {
+            screenLogin.classList.remove('hidden');
+            screenLogin.setAttribute('aria-hidden', 'false');
+        } else if(name === 'register') {
+            screenRegister.classList.remove('hidden');
+            screenRegister.setAttribute('aria-hidden', 'false');
+        } else if(name === 'recover') {
+            screenRecover.classList.remove('hidden');
+            screenRecover.setAttribute('aria-hidden', 'false');
+        } else if(name === 'dashboard') {
+            screenDashboard.classList.remove('hidden');
+            screenDashboard.setAttribute('aria-hidden', 'false');
+        }
+    }
+
+    /* =========================
+        Navigation buttons
+        ========================= */
+    document.getElementById('btnShowRegister').addEventListener('click', ()=>{ showScreen('register'); });
+    document.getElementById('btnBackToLogin').addEventListener('click', ()=>{ showScreen('login'); });
+    document.getElementById('btnBackToLoginFromRec').addEventListener('click', ()=>{ showScreen('login'); });
+    document.getElementById('btnShowRecover').addEventListener('click', ()=>{ showScreen('recover'); });
+    document.getElementById('btnOpenAdminFromDash').addEventListener('click', ()=>{ openAdminModal(); });
+    document.getElementById('btnEnterApp').addEventListener('click', ()=>{ window.location.href = 'yachay.html'; });
+
+    
+    document.getElementById('btnLogout').addEventListener('click', ()=>{
+        localStorage.removeItem('currentUserEmail');
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('currentUserName');
+        showToast('Cerrando sesión...', true);
+        setTimeout(() => showScreen('login'), 500);
+    });
+    
+    /* Se remueven los botones de atajo que estaban en la sección 'aside'
+     * document.getElementById('btnFillAdmin').addEventListener('click', ()=>{
+     * const users = getUsers();
+     * if(!users.find(u=>u.email===ADMIN_EMAIL)){
+     * users.push({name:'Alvaro', last:'Quiroz Carrera', email:ADMIN_EMAIL, password:'Admin1234!', key:'alvaroKey', isAdmin:true, isAdvisor:true});
+     * saveUsers(users);
+     * showToast('Admin creado en localStorage (Admin1234!)');
+     * return;
+     * }
+     * showToast('Admin ya existe');
+     * });
+     *
+     * document.getElementById('btnClearAll').addEventListener('click', ()=>{
+     * if(!confirm('Borrar todos los datos de prueba en localStorage?')) return;
+     * localStorage.removeItem(KEY_USERS);
+     * localStorage.removeItem(KEY_RECOV);
+     * localStorage.removeItem(KEY_LOGS);
+     * initStorage();
+     * showToast('Datos borrados');
+     * });
+     */
+
+    /* =========================
+        Registration flow
+        ========================= */
+    registerForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        ['regNameError','regLastError','regEmailError','regPassError','regKeyError'].forEach(id=>document.getElementById(id).style.display='none');
+
+        const name = regName.value.trim();
+        const last = regLast.value.trim();
+        const email = regEmail.value.trim().toLowerCase();
+        const pass = regPass.value;
+        const key = regKey.value.trim();
+
+        let valid = true;
+        const regEmailError = document.getElementById('regEmailError');
+        
+        if(!name){ document.getElementById('regNameError').style.display='block'; valid=false; }
+        if(!last || !last.includes(' ')){ document.getElementById('regLastError').style.display='block'; valid=false; }
+        if(!isValidEmailDomain(email)){ 
+            regEmailError.textContent='Solo se aceptan los siguientes dominios: ' + VALID_DOMAINS.join(', '); 
+            regEmailError.style.display='block'; 
+            valid=false; 
+        }
+
+        const passRegex=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).{8,}$/;
+        if(!passRegex.test(pass)){ document.getElementById('regPassError').style.display='block'; valid=false; }
+        if(!key){ document.getElementById('regKeyError').style.display='block'; valid=false; }
+
+        if(!valid) return;
+
+        const users = getUsers();
+        if(users.find(u=>u.email===email)){ 
+            regEmailError.textContent='Este correo ya está registrado.'; 
+            regEmailError.style.display='block'; 
+            return; 
+        }
+
+        const isAdmin = (email === ADMIN_EMAIL);
+        const isAdvisor = (email === ADMIN_EMAIL);
+        users.push({name, last, email, password:pass, key, isAdmin, isAdvisor});
+        saveUsers(users);
+        showToast('Cuenta creada correctamente');
+        showScreen('login');
+    });
+
+    /* =========================
+        Login flow
+        ========================= */
+    loginForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        ['loginEmailError','loginPassError'].forEach(id=>document.getElementById(id).style.display='none');
+
+        const email = loginEmail.value.trim().toLowerCase();
+        const pass = loginPass.value;
+
+        let valid = true;
+        const loginEmailError = document.getElementById('loginEmailError');
+        
+        if(!isValidEmailDomain(email)){ 
+            loginEmailError.textContent = 'El correo no tiene un dominio válido.';
+            loginEmailError.style.display='block'; 
+            valid=false; 
+        }
+        if(!pass || pass.length<8){ document.getElementById('loginPassError').style.display='block'; valid=false; }
+        if(!valid) return;
+
+        const users = getUsers();
+        const user = users.find(u=>u.email===email);
+
+        if(!user){
+            showToast('Usuario no registrado', false);
+            return;
+        }
+
+        if(user.password !== pass){
+            showToast('Contraseña incorrecta', false);
+            return;
+        }
+
+        // --- Lógica de redirección basada en roles ---
+        pushLog(email);
+        showToast('Inicio de sesión correcto');
+        localStorage.setItem('currentUserEmail', user.email);
+        localStorage.setItem('currentUserName', user.name);
+        
+        if(user.isAdmin){
+            localStorage.setItem('userRole', 'admin');
+            currentUser = user;
+            openDashboardForUser();
+        } else {
+            // Asesores y Alumnos van directo a yachay.html
+            localStorage.setItem('userRole', user.isAdvisor ? 'asesor' : 'alumno');
+            window.location.href = 'yachay.html';
+        }
+    });
+
+    function openDashboardForUser(){
+        showScreen('dashboard');
+        dashTitle.textContent = "Bienvenido, " + currentUser.name;
+        dashEmailEl.textContent = currentUser.email;
+
+        // Mostrar o esconder el botón de admin
+        if(currentUser.isAdmin){
+            btnOpenAdminFromDash.style.display = 'inline-flex';
+        } else {
+            btnOpenAdminFromDash.style.display = 'none';
+        }
+    }
+    
+    // Verificar si el usuario ya está logueado al cargar la página
+    function checkLoginStatus() {
+        const loggedInEmail = localStorage.getItem('currentUserEmail');
+        if (loggedInEmail) {
+            const users = getUsers();
+            currentUser = users.find(u => u.email === loggedInEmail);
+            const userRole = localStorage.getItem('userRole');
+            if (currentUser) {
+                if (userRole === 'admin') {
+                    openDashboardForUser();
+                } else if (userRole === 'asesor' || userRole === 'alumno') {
+                    window.location.href = 'yachay.html';
+                }
+                return;
+            }
+        }
+        showScreen('login');
+    }
+    
+    checkLoginStatus();
+
+    /* =========================
+        Recover flow
+        ========================= */
+    document.getElementById('btnSendRecRequest').addEventListener('click', ()=>{
+        const email = document.getElementById('recEmail').value.trim().toLowerCase();
+        if(!isValidEmailDomain(email)){ showToast('Ingrese correo institucional válido', false); return; }
+        const reqs = getRequests();
+        reqs.push({email, when: new Date().toISOString()});
+        saveRequests(reqs);
+        showToast('Solicitud enviada al administrador');
+    });
+
+    recoverForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        ['recEmailError','recKeyError','recPassError'].forEach(id=>document.getElementById(id).style.display='none');
+
+        const email = recEmail.value.trim().toLowerCase();
+        const key = recKey.value.trim();
+        const newPass = recPass.value;
+
+        let valid = true;
+        if(!email){ document.getElementById('recEmailError').style.display='block'; valid=false; }
+        if(!key){ document.getElementById('recKeyError').style.display='block'; valid=false; }
+        const passRegex=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).{8,}$/;
+        if(!passRegex.test(newPass)){ document.getElementById('recPassError').style.display='block'; valid=false; }
+        if(!valid) return;
+        
+        const users = getUsers();
+        const user = users.find(u=>u.email===email);
+        
+        if(!user){ showToast('Usuario no encontrado.', false); return; }
+        if(user.key !== key){ showToast('Palabra clave incorrecta.', false); return; }
+        
+        user.password = newPass;
+        saveUsers(users);
+        showToast('Contraseña actualizada correctamente.');
+        showScreen('login');
+    });
+
+    /* =========================
+        Admin Modal Logic
+        ========================= */
+    function openAdminModal(){
+        adminModal.style.display = 'flex';
+        adminModal.setAttribute('aria-hidden', 'false');
+        renderAdminsTable();
+        renderAdvisorsTable();
+        renderRequests();
+        renderLogsTable();
+    }
+
+    document.getElementById('btnCloseAdmin').addEventListener('click', ()=>{
+        adminModal.style.display = 'none';
+        adminModal.setAttribute('aria-hidden', 'true');
+    });
+
+    document.getElementById('adminTabs').addEventListener('click', (e) => {
+        if(e.target.classList.contains('tab')){
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            e.target.classList.add('active');
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${e.target.dataset.tab}`).classList.remove('hidden');
+
+            // Actualizar el contenido de la tabla al cambiar de pestaña
+            if(e.target.dataset.tab === 'admins'){
+                renderAdminsTable();
+            } else if(e.target.dataset.tab === 'advisors'){
+                renderAdvisorsTable();
+            } else if(e.target.dataset.tab === 'requests'){
+                renderRequests();
+            } else if(e.target.dataset.tab === 'logs'){
+                renderLogsTable();
+            }
+        }
+    });
+
+    // Administradores
+    document.getElementById('btnAddAdmin').addEventListener('click', () => {
+        const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
+        if(!email || !email.endsWith('@alum.udep.edu.pe')) { showToast('Ingrese un correo institucional válido', false); return; }
+        const users = getUsers();
+        const user = users.find(u => u.email === email);
+        if(user){
+            user.isAdmin = true;
+            saveUsers(users);
+            showToast('Usuario actualizado a administrador.');
+            renderAdminsTable();
+        } else {
+            showToast('Usuario no encontrado', false);
+        }
+    });
+
+    function renderAdminsTable(){
+        const users = getUsers();
+        adminsTableBody.innerHTML = '';
+        users.filter(u => u.isAdmin).forEach(user => {
+            const row = adminsTableBody.insertRow();
+            row.innerHTML = `
+                <td>${user.email}</td>
+                <td>Sí</td>
+                <td><button class="btn ghost btn-remove-admin" data-email="${user.email}">Remover</button></td>
+            `;
+        });
+        document.querySelectorAll('.btn-remove-admin').forEach(btn => btn.addEventListener('click', (e) => {
+            const email = e.target.dataset.email;
+            if(email === ADMIN_EMAIL){ showToast('No puedes remover al administrador principal', false); return; }
+            const users = getUsers();
+            const user = users.find(u => u.email === email);
+            if(user){
+                user.isAdmin = false;
+                saveUsers(users);
+                showToast('Rol de administrador removido.');
+                renderAdminsTable();
+            }
+        }));
+    }
+
+    // Asesores
+    document.getElementById('btnSearchAdvisor').addEventListener('click', () => {
+        renderAdvisorsTable(document.getElementById('searchAdvisorEmail').value.trim().toLowerCase());
+    });
+
+    function renderAdvisorsTable(filterEmail = ''){
+        const users = getUsers();
+        advisorsTableBody.innerHTML = '';
+        const filteredUsers = filterEmail ? users.filter(u => u.email.includes(filterEmail)) : users;
+        filteredUsers.forEach(user => {
+            const row = advisorsTableBody.insertRow();
+            const actionBtn = user.isAdvisor 
+                ? `<button class="btn ghost btn-remove-advisor" data-email="${user.email}">Quitar asesor</button>`
+                : `<button class="btn btn-add-advisor" style="width:auto; padding: 8px 12px; font-size: 0.8em;" data-email="${user.email}">Hacer asesor</button>`;
+            row.innerHTML = `
+                <td>${user.email}</td>
+                <td>${user.isAdvisor ? 'Sí' : 'No'}</td>
+                <td>${actionBtn}</td>
+            `;
+        });
+        document.querySelectorAll('.btn-add-advisor').forEach(btn => btn.addEventListener('click', (e) => {
+            const email = e.target.dataset.email;
+            const users = getUsers();
+            const user = users.find(u => u.email === email);
+            if(user){
+                user.isAdvisor = true;
+                saveUsers(users);
+                showToast('Usuario asignado como asesor.');
+                renderAdvisorsTable();
+            }
+        }));
+        document.querySelectorAll('.btn-remove-advisor').forEach(btn => btn.addEventListener('click', (e) => {
+            const email = e.target.dataset.email;
+            const users = getUsers();
+            const user = users.find(u => u.email === email);
+            if(user){
+                user.isAdvisor = false;
+                saveUsers(users);
+                showToast('Rol de asesor removido.');
+                renderAdvisorsTable();
+            }
+        }));
+    }
+    
+    // Eliminar usuarios
+    document.getElementById('btnFindDelete').addEventListener('click', () => {
+        const email = document.getElementById('delEmail').value.trim().toLowerCase();
+        const users = getUsers();
+        const userIndex = users.findIndex(u => u.email === email);
+        const resultDiv = document.getElementById('deleteResult');
+        resultDiv.innerHTML = '';
+
+        if(userIndex !== -1){
+            const user = users[userIndex];
+            resultDiv.innerHTML = `
+                <div class="card-sm">
+                    <h4>Usuario encontrado</h4>
+                    <p class="small">Nombre: ${user.name} ${user.last}</p>
+                    <p class="small">Email: ${user.email}</p>
+                    <button class="btn" style="background-color: var(--danger); width: auto; margin-top: 16px;" id="btnConfirmDelete" data-index="${userIndex}">Confirmar Eliminación</button>
+                </div>
+            `;
+            document.getElementById('btnConfirmDelete').addEventListener('click', (e) => {
+                const index = parseInt(e.target.dataset.index);
+                if(users[index].email === ADMIN_EMAIL){ showToast('No puedes eliminar al administrador principal', false); return; }
+                users.splice(index, 1);
+                saveUsers(users);
+                showToast('Usuario eliminado.');
+                resultDiv.innerHTML = '';
+                document.getElementById('delEmail').value = '';
+            });
+        } else {
+            resultDiv.innerHTML = '<p class="small center" style="color:var(--danger)">Usuario no encontrado.</p>';
+        }
+    });
+
+    // Solicitudes de Recuperación
+    function renderRequests(){
+        const reqs = getRequests();
+        if(reqs.length === 0){
+            requestsList.innerHTML = '<p class="small center">No hay solicitudes de recuperación pendientes.</p>';
+            return;
+        }
+        requestsList.innerHTML = `<table><thead><tr><th>Correo</th><th>Fecha</th></tr></thead><tbody></tbody></table>`;
+        const tbody = requestsList.querySelector('tbody');
+        reqs.forEach(req => {
+            const row = tbody.insertRow();
+            const date = new Date(req.when).toLocaleString();
+            row.innerHTML = `<td>${req.email}</td><td>${date}</td>`;
+        });
+    }
+
+    // Registros de Acceso
+    document.getElementById('btnShowLogs').addEventListener('click', renderLogsTable);
+    document.getElementById('btnExportLogs').addEventListener('click', exportLogsToCsv);
+
+    function renderLogsTable(){
+        const logs = getLogs();
+        const monthInput = document.getElementById('logsMonth').value;
+        logsTable.innerHTML = '';
+        
+        const filteredLogs = monthInput 
+            ? logs.filter(log => new Date(log.when).toISOString().startsWith(monthInput))
+            : logs;
+            
+        if(filteredLogs.length === 0){
+            logsTable.innerHTML = '<p class="small center">No hay registros para este período.</p>';
+            return;
+        }
+
+        const table = document.createElement('table');
+        table.innerHTML = `<thead><tr><th>Correo</th><th>Fecha de Acceso</th></tr></thead><tbody></tbody>`;
+        const tbody = table.querySelector('tbody');
+        filteredLogs.forEach(log => {
+            const row = tbody.insertCell();
+            const date = new Date(log.when).toLocaleString();
+            row.innerHTML = `<td>${log.email}</td><td>${date}</td>`;
+        });
+        logsTable.appendChild(table);
+    }
+    
+    function exportLogsToCsv() {
+        const logs = getLogs();
+        const monthInput = document.getElementById('logsMonth').value;
+        const filteredLogs = monthInput 
+            ? logs.filter(log => new Date(log.when).toISOString().startsWith(monthInput))
+            : logs;
+        
+        if (filteredLogs.length === 0) {
+            showToast('No hay datos para exportar.', false);
+            return;
+        }
+
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "Correo,Fecha de Acceso\n";
+        
+        filteredLogs.forEach(log => {
+            const date = new Date(log.when).toLocaleString();
+            csvContent += `${log.email},"${date}"\n`;
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `registros_acceso_${monthInput || 'todos'}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Registros exportados como CSV.');
+    }
+
+    // Lógica para mostrar/ocultar contraseña
+    function togglePasswordVisibility(e) {
+        const icon = e.target;
+        const targetId = icon.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            icon.textContent = "visibility_off";
+        } else {
+            passwordInput.type = "password";
+            icon.textContent = "visibility";
+        }
+    }
+
+    document.querySelectorAll('.eye').forEach(icon => {
+        icon.addEventListener('click', togglePasswordVisibility);
+    });
+</script>
+</body>
+</html>

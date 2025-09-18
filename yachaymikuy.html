@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yachay Mikuy - Tu Plan Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --background-color: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            padding: 48px;
+            text-align: center;
+        }
+
+        /* =========================
+           PREMIUM OFFER SCREEN
+        ========================= */
+        #premium-offer-screen .icon {
+            color: var(--primary-color);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 32px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .features-list .check-icon {
+            color: var(--success-color);
+        }
+
+        .pricing-box {
+            background-color: var(--primary-light);
+            border: 2px solid var(--primary-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-box p {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .pricing-box .price {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .pricing-box .trial {
+            font-size: 1.2rem;
+        }
+
+        .countdown-container {
+             background-color: #fffbeb;
+             padding: 12px;
+             border-radius: 12px;
+             margin-bottom: 24px;
+             border: 1px solid var(--warning-color);
+        }
+        
+        .countdown-container p {
+            margin: 0 0 4px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .countdown-timer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warning-color);
+        }
+        
+        .cancel-policy {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 16px;
+        }
+
+        /* =========================
+           MAIN APP SCREEN
+        ========================= */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .action-card {
+            background-color: var(--background-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+            border-color: var(--primary-color);
+        }
+
+        .action-card .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .action-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .implementation-notice {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--warning-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .implementation-notice.show {
+            opacity: 1;
+        }
+
+        /* =========================
+           SHARED & UTILITIES
+        ========================= */
+        .hidden {
+            display: none !important;
+        }
+
+        .btn, .btn-primary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            border-top: 1px solid var(--border-color);
+            background-color: #fdfdfd;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .content { padding: 24px; }
+            h1 { font-size: 2rem; }
+            .footer-nav { padding: 16px 24px; }
+            .actions-grid { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <section id="premium-offer-screen" class="content">
+            <div class="icon">
+                <svg xmlns="http://www.w.org/2000/svg" height="64" width="64" fill="currentColor" viewBox="0 0 576 512"><path d="M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-5.1 11.8-8 19.2-8c12.4 0 23.2 7.8 27.2 18.8l32.9 90.5L273.4 102c4.3-13.1 16.5-22 30.6-22s26.3 8.9 30.6 22L439.2 353.1l32.9-90.5c4-11 14.8-18.8 27.2-18.8c7.4 0 14.2 2.9 19.2 8l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106zM288 384c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16s16-7.2 16-16V400c0-8.8-7.2-16-16-16zM208 384c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16s16-7.2 16-16V400c0-8.8-7.2-16-16-16zm160 0c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16s16-7.2 16-16V400c0-8.8-7.2-16-16-16z"/></svg>
+            </div>
+            <h1>Desbloquea tu Plan Inteligente</h1>
+            <p class="subtitle">Accede a recomendaciones personalizadas basadas en IA para potenciar el bienestar y desarrollo de tu niño.</p>
+
+            <ul class="features-list">
+                <li><span class="check-icon"><svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg></span>Planes de comidas generados por IA</li>
+                <li><span class="check-icon"><svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg></span>Consejos cognitivos y psicológicos</li>
+                <li><span class="check-icon"><svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg></span>Adaptado a las necesidades únicas de tu hijo</li>
+            </ul>
+
+            <div class="pricing-box">
+                <p class="trial">7 DÍAS DE PRUEBA GRATUITA</p>
+                <p>Luego, solo <span class="price">$5.00</span> USD / mes</p>
+            </div>
+            
+            <div class="countdown-container">
+                <p>El tiempo de prueba termina en:</p>
+                <div id="countdown-timer">03:00</div>
+            </div>
+
+            <button id="start-trial-btn" class="btn-primary">Activar Prueba Gratuita</button>
+            <p class="cancel-policy">Cancela en cualquier momento. Sin compromisos.</p>
+        </section>
+
+        <section id="main-app-screen" class="content hidden">
+            <h1>Panel de Bienestar</h1>
+            <p class="subtitle">Selecciona una opción para generar una recomendación personalizada basada en los datos de tu niño.</p>
+
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="implementation-notice" id="message-almuerzo"></div>
+                    <div class="card-icon">🍽️</div>
+                    <h3>Generar Almuerzo</h3>
+                    <p>Ideas nutritivas y deliciosas para el mediodía.</p>
+                    <button class="btn-primary generator-btn" data-target="almuerzo">Generar</button>
+                </div>
+                <div class="action-card">
+                    <div class="implementation-notice" id="message-cena"></div>
+                    <div class="card-icon">🥣</div>
+                    <h3>Generar Cena</h3>
+                    <p>Opciones ligeras y balanceadas para la noche.</p>
+                    <button class="btn-primary generator-btn" data-target="cena">Generar</button>
+                </div>
+                <div class="action-card">
+                     <div class="implementation-notice" id="message-desayuno"></div>
+                    <div class="card-icon">🥞</div>
+                    <h3>Generar Desayuno</h3>
+                    <p>El combustible perfecto para empezar el día con energía.</p>
+                    <button class="btn-primary generator-btn" data-target="desayuno">Generar</button>
+                </div>
+                <div class="action-card">
+                     <div class="implementation-notice" id="message-postres"></div>
+                    <div class="card-icon">🍰</div>
+                    <h3>Generar Postres</h3>
+                    <p>Alternativas saludables para un antojo dulce.</p>
+                    <button class="btn-primary generator-btn" data-target="postres">Generar</button>
+                </div>
+                <div class="action-card">
+                     <div class="implementation-notice" id="message-psicologicos"></div>
+                    <div class="card-icon">🧠</div>
+                    <h3>Consejos Psicológicos</h3>
+                    <p>Apoyo para el bienestar emocional y la confianza.</p>
+                    <button class="btn-primary generator-btn" data-target="psicologicos">Generar</button>
+                </div>
+                <div class="action-card">
+                     <div class="implementation-notice" id="message-cognitivos"></div>
+                    <div class="card-icon">💡</div>
+                    <h3>Consejos Cognitivos</h3>
+                    <p>Estrategias para mejorar la concentración y el aprendizaje.</p>
+                    <button class="btn-primary generator-btn" data-target="cognitivos">Generar</button>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer-nav">
+            <button id="regresar-btn" class="btn-secondary">Regresar</button>
+            <button id="salir-btn" class="btn-secondary">Salir</button>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Elementos del DOM ---
+            const premiumScreen = document.getElementById('premium-offer-screen');
+            const mainAppScreen = document.getElementById('main-app-screen');
+            const startTrialBtn = document.getElementById('start-trial-btn');
+            const countdownTimerEl = document.getElementById('countdown-timer');
+            const generatorBtns = document.querySelectorAll('.generator-btn');
+            const regresarBtn = document.getElementById('regresar-btn');
+            const salirBtn = document.getElementById('salir-btn');
+
+            // --- Estado de la App ---
+            let currentScreen = 'premium'; // 'premium' o 'app'
+            let countdownInterval;
+
+            /** Muestra una pantalla y oculta las demás */
+            const showScreen = (screenName) => {
+                premiumScreen.classList.add('hidden');
+                mainAppScreen.classList.add('hidden');
+                
+                if (screenName === 'premium') {
+                    premiumScreen.classList.remove('hidden');
+                    currentScreen = 'premium';
+                } else if (screenName === 'app') {
+                    mainAppScreen.classList.remove('hidden');
+                    currentScreen = 'app';
+                }
+            };
+
+            /** Inicia el contador de la prueba */
+            const startCountdown = (durationInSeconds) => {
+                if (countdownInterval) clearInterval(countdownInterval); // Limpia cualquier intervalo anterior
+
+                let timer = durationInSeconds;
+                countdownInterval = setInterval(() => {
+                    const minutes = Math.floor(timer / 60);
+                    let seconds = timer % 60;
+                    seconds = seconds < 10 ? '0' + seconds : seconds;
+
+                    countdownTimerEl.textContent = `${minutes}:${seconds}`;
+
+                    if (--timer < 0) {
+                        clearInterval(countdownInterval);
+                        // --- CAMBIO REALIZADO AQUÍ ---
+                        // Al terminar el tiempo, se limpia el estado y se recarga la página.
+                        localStorage.removeItem('trialEndTime');
+                        localStorage.removeItem('lastKnownScreen');
+                        location.reload(); // Recarga la página a su estado inicial.
+                    }
+                }, 1000);
+            };
+
+            const initializePage = () => {
+                const trialEndTime = localStorage.getItem('trialEndTime');
+
+                if (trialEndTime) {
+                    const remainingTime = trialEndTime - Date.now();
+                    if (remainingTime > 0) {
+                        startCountdown(Math.round(remainingTime / 1000));
+                        const lastScreen = localStorage.getItem('lastKnownScreen');
+                        showScreen(lastScreen === 'app' ? 'app' : 'premium');
+                    } else {
+                        // Si el tiempo ya expiró al cargar, limpia y recarga.
+                        localStorage.removeItem('trialEndTime');
+                        localStorage.removeItem('lastKnownScreen');
+                        location.reload();
+                    }
+                } else {
+                    showScreen('premium');
+                    countdownTimerEl.textContent = "03:00";
+                }
+            };
+            
+            // --- Event Listeners ---
+
+            startTrialBtn.addEventListener('click', () => {
+                const trialEndTime = localStorage.getItem('trialEndTime');
+                if (!trialEndTime) {
+                    const endTime = Date.now() + 3 * 60 * 1000;
+                    localStorage.setItem('trialEndTime', endTime);
+                    startCountdown(180);
+                }
+                showScreen('app');
+                localStorage.setItem('lastKnownScreen', 'app');
+            });
+
+            generatorBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.target;
+                    const messageEl = document.getElementById(`message-${targetId}`);
+                    
+                    if(messageEl) {
+                        messageEl.textContent = 'Función no implementada aún.';
+                        messageEl.classList.add('show');
+                        setTimeout(() => { messageEl.classList.remove('show'); }, 3000);
+                    }
+                });
+            });
+
+            salirBtn.addEventListener('click', () => {
+                // --- CAMBIO REALIZADO AQUÍ ---
+                // "Salir" ahora limpia el estado de la pantalla y recarga la página.
+                // Esto siempre llevará al usuario a la pantalla de oferta inicial.
+                localStorage.removeItem('lastKnownScreen');
+                location.reload();
+            });
+            
+            regresarBtn.addEventListener('click', () => {
+                if (currentScreen === 'app') {
+                    showScreen('premium');
+                    localStorage.setItem('lastKnownScreen', 'premium');
+                } else if (currentScreen === 'premium') {
+                    // Si está en la oferta, regresa al cuestionario
+                    window.location.href = 'yachay.html';
+                }
+            });
+
+            // --- Inicialización ---
+            initializePage();
+        });
+    </script>
+</body>
+</html>
